@@ -1,0 +1,859 @@
+{
+ "seed": 80,
+ "ruleset": "DouZero 原版出牌规则（无叫分/加倍/春天）",
+ "user_seat": "landlord（由 SL 模型代打，模拟人类）",
+ "others": "WP 模型",
+ "evaluator": "DouZero WP (Q→胜率=(Q+1)/2)，ADP 为期望得分",
+ "deal": {
+  "landlord": "3 4 5 6 6 8 8 9 9 10 10 10 J Q Q K A 2 小王 大王",
+  "landlord_up": "3 4 5 6 7 7 9 9 J J Q K A A 2 2 2",
+  "landlord_down": "3 3 4 4 5 5 6 7 7 8 8 10 J Q K K A",
+  "three_landlord_cards": "3 4 K"
+ },
+ "winner": "farmer",
+ "bombs": 0,
+ "steps": [
+  {
+   "t": 0,
+   "pos": "landlord",
+   "hand": "3 4 5 6 6 8 8 9 9 10 10 10 J Q Q K A 2 小王 大王",
+   "to_beat": null,
+   "played": "3",
+   "n_legal": 45,
+   "p_win_played": 0.2407,
+   "landlord_view_p": 0.2407,
+   "top3": [
+    {
+     "move": "8 8 9 9 10 10",
+     "p_win": 0.4669,
+     "adp": -0.806
+    },
+    {
+     "move": "4",
+     "p_win": 0.2542,
+     "adp": -0.444
+    },
+    {
+     "move": "5",
+     "p_win": 0.2471,
+     "adp": -0.459
+    }
+   ],
+   "adp_played": -0.437,
+   "delta_pp": 22.6,
+   "grade": "blunder",
+   "min_hands_after_played": 8,
+   "min_hands_after_best": 8,
+   "verification": {
+    "real_deal_softmax_rollout_win": {
+     "played": 0.473,
+     "best": 0.927,
+     "n": 150,
+     "tau": 0.1
+    },
+    "uniform_resample_rollout_win": {
+     "played": 0.317,
+     "best": 0.487,
+     "n": 300
+    }
+   }
+  },
+  {
+   "t": 1,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 6 7 7 8 8 10 J Q K K A",
+   "to_beat": "3",
+   "played": "6",
+   "n_legal": 11,
+   "p_win_played": 0.3799,
+   "landlord_view_p": 0.6201,
+   "top3": [
+    {
+     "move": "6",
+     "p_win": 0.3799,
+     "adp": -0.505
+    },
+    {
+     "move": "7",
+     "p_win": 0.3622,
+     "adp": -0.587
+    },
+    {
+     "move": "不出",
+     "p_win": 0.3429,
+     "adp": -0.531
+    }
+   ],
+   "adp_played": -0.505
+  },
+  {
+   "t": 2,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 9 9 J J Q K A A 2 2 2",
+   "to_beat": "6",
+   "played": "Q",
+   "n_legal": 8,
+   "p_win_played": 0.7453,
+   "landlord_view_p": 0.2547,
+   "top3": [
+    {
+     "move": "Q",
+     "p_win": 0.7453,
+     "adp": 0.243
+    },
+    {
+     "move": "K",
+     "p_win": 0.742,
+     "adp": 0.199
+    },
+    {
+     "move": "A",
+     "p_win": 0.6849,
+     "adp": 0.022
+    }
+   ],
+   "adp_played": 0.243
+  },
+  {
+   "t": 3,
+   "pos": "landlord",
+   "hand": "4 5 6 6 8 8 9 9 10 10 10 J Q Q K A 2 小王 大王",
+   "to_beat": "Q",
+   "played": "2",
+   "n_legal": 7,
+   "p_win_played": 0.2149,
+   "landlord_view_p": 0.2149,
+   "top3": [
+    {
+     "move": "K",
+     "p_win": 0.2995,
+     "adp": -0.392
+    },
+    {
+     "move": "A",
+     "p_win": 0.2546,
+     "adp": -0.486
+    },
+    {
+     "move": "不出",
+     "p_win": 0.2369,
+     "adp": -0.551
+    }
+   ],
+   "adp_played": -0.611,
+   "delta_pp": 8.5,
+   "grade": "mistake",
+   "min_hands_after_played": 7,
+   "min_hands_after_best": 10,
+   "verification": {
+    "real_deal_softmax_rollout_win": {
+     "played": 0.413,
+     "best": 0.373,
+     "n": 150,
+     "tau": 0.1
+    },
+    "uniform_resample_rollout_win": {
+     "played": 0.65,
+     "best": 0.403,
+     "n": 300
+    }
+   }
+  },
+  {
+   "t": 4,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "2",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.3883,
+   "landlord_view_p": 0.6117,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.3883,
+     "adp": -0.759
+    }
+   ],
+   "adp_played": -0.759
+  },
+  {
+   "t": 5,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 9 9 J J K A A 2 2 2",
+   "to_beat": "2",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.41,
+   "landlord_view_p": 0.59,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.41,
+     "adp": -0.857
+    }
+   ],
+   "adp_played": -0.857
+  },
+  {
+   "t": 6,
+   "pos": "landlord",
+   "hand": "4 5 6 6 8 8 9 9 10 10 10 J Q Q K A 小王 大王",
+   "to_beat": null,
+   "played": "4",
+   "n_legal": 41,
+   "p_win_played": 0.261,
+   "landlord_view_p": 0.261,
+   "top3": [
+    {
+     "move": "8 8 9 9 10 10",
+     "p_win": 0.2897,
+     "adp": -0.859
+    },
+    {
+     "move": "5",
+     "p_win": 0.2728,
+     "adp": -0.55
+    },
+    {
+     "move": "4",
+     "p_win": 0.261,
+     "adp": -0.522
+    }
+   ],
+   "adp_played": -0.522,
+   "delta_pp": 2.9,
+   "grade": "inaccuracy",
+   "min_hands_after_played": 6,
+   "min_hands_after_best": 6
+  },
+  {
+   "t": 7,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "4",
+   "played": "不出",
+   "n_legal": 9,
+   "p_win_played": 0.4,
+   "landlord_view_p": 0.6,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.4,
+     "adp": -0.669
+    },
+    {
+     "move": "7",
+     "p_win": 0.3976,
+     "adp": -0.736
+    },
+    {
+     "move": "Q",
+     "p_win": 0.3893,
+     "adp": -0.615
+    }
+   ],
+   "adp_played": -0.669
+  },
+  {
+   "t": 8,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 9 9 J J K A A 2 2 2",
+   "to_beat": "4",
+   "played": "K",
+   "n_legal": 9,
+   "p_win_played": 0.3928,
+   "landlord_view_p": 0.6072,
+   "top3": [
+    {
+     "move": "K",
+     "p_win": 0.3928,
+     "adp": -1.044
+    },
+    {
+     "move": "A",
+     "p_win": 0.3318,
+     "adp": -1.28
+    },
+    {
+     "move": "2",
+     "p_win": 0.3087,
+     "adp": -1.376
+    }
+   ],
+   "adp_played": -1.044
+  },
+  {
+   "t": 9,
+   "pos": "landlord",
+   "hand": "5 6 6 8 8 9 9 10 10 10 J Q Q K A 小王 大王",
+   "to_beat": "K",
+   "played": "不出",
+   "n_legal": 5,
+   "p_win_played": 0.2473,
+   "landlord_view_p": 0.2473,
+   "top3": [
+    {
+     "move": "A",
+     "p_win": 0.3131,
+     "adp": -0.283
+    },
+    {
+     "move": "不出",
+     "p_win": 0.2473,
+     "adp": -0.323
+    },
+    {
+     "move": "小王",
+     "p_win": 0.209,
+     "adp": -0.708
+    }
+   ],
+   "adp_played": -0.323,
+   "delta_pp": 6.6,
+   "grade": "mistake",
+   "min_hands_after_played": 6,
+   "min_hands_after_best": 8,
+   "verification": {
+    "real_deal_softmax_rollout_win": {
+     "played": 0.293,
+     "best": 0.26,
+     "n": 150,
+     "tau": 0.1
+    },
+    "uniform_resample_rollout_win": {
+     "played": 0.557,
+     "best": 0.51,
+     "n": 300
+    }
+   }
+  },
+  {
+   "t": 10,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "K",
+   "played": "不出",
+   "n_legal": 2,
+   "p_win_played": 0.3451,
+   "landlord_view_p": 0.6549,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.3451,
+     "adp": -0.694
+    },
+    {
+     "move": "A",
+     "p_win": 0.331,
+     "adp": -0.721
+    }
+   ],
+   "adp_played": -0.694
+  },
+  {
+   "t": 11,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 9 9 J J A A 2 2 2",
+   "to_beat": null,
+   "played": "9 9",
+   "n_legal": 28,
+   "p_win_played": 0.4243,
+   "landlord_view_p": 0.5757,
+   "top3": [
+    {
+     "move": "9 9",
+     "p_win": 0.4243,
+     "adp": -1.23
+    },
+    {
+     "move": "J J",
+     "p_win": 0.3562,
+     "adp": -1.388
+    },
+    {
+     "move": "3 4 5 6 7",
+     "p_win": 0.3473,
+     "adp": -0.968
+    }
+   ],
+   "adp_played": -1.23
+  },
+  {
+   "t": 12,
+   "pos": "landlord",
+   "hand": "5 6 6 8 8 9 9 10 10 10 J Q Q K A 小王 大王",
+   "to_beat": "9 9",
+   "played": "10 10",
+   "n_legal": 4,
+   "p_win_played": 0.3234,
+   "landlord_view_p": 0.3234,
+   "top3": [
+    {
+     "move": "Q Q",
+     "p_win": 0.3456,
+     "adp": -0.036
+    },
+    {
+     "move": "10 10",
+     "p_win": 0.3234,
+     "adp": -0.225
+    },
+    {
+     "move": "不出",
+     "p_win": 0.3014,
+     "adp": -0.202
+    }
+   ],
+   "adp_played": -0.225,
+   "delta_pp": 2.2,
+   "grade": "inaccuracy",
+   "min_hands_after_played": 7,
+   "min_hands_after_best": 8
+  },
+  {
+   "t": 13,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "10 10",
+   "played": "不出",
+   "n_legal": 2,
+   "p_win_played": 0.2299,
+   "landlord_view_p": 0.7701,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.2299,
+     "adp": -0.805
+    },
+    {
+     "move": "K K",
+     "p_win": 0.1627,
+     "adp": -0.917
+    }
+   ],
+   "adp_played": -0.805
+  },
+  {
+   "t": 14,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 J J A A 2 2 2",
+   "to_beat": "10 10",
+   "played": "J J",
+   "n_legal": 4,
+   "p_win_played": 0.4567,
+   "landlord_view_p": 0.5433,
+   "top3": [
+    {
+     "move": "J J",
+     "p_win": 0.4567,
+     "adp": -0.588
+    },
+    {
+     "move": "A A",
+     "p_win": 0.4016,
+     "adp": -0.633
+    },
+    {
+     "move": "2 2",
+     "p_win": 0.2497,
+     "adp": -1.089
+    }
+   ],
+   "adp_played": -0.588
+  },
+  {
+   "t": 15,
+   "pos": "landlord",
+   "hand": "5 6 6 8 8 9 9 10 J Q Q K A 小王 大王",
+   "to_beat": "J J",
+   "played": "不出",
+   "n_legal": 3,
+   "p_win_played": 0.3217,
+   "landlord_view_p": 0.3217,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.3217,
+     "adp": -0.12
+    },
+    {
+     "move": "Q Q",
+     "p_win": 0.2546,
+     "adp": -0.173
+    },
+    {
+     "move": "小王 大王",
+     "p_win": -0.5974,
+     "adp": -5.451
+    }
+   ],
+   "adp_played": -0.12,
+   "delta_pp": 0.0,
+   "grade": "ok",
+   "min_hands_after_played": 7,
+   "min_hands_after_best": 7
+  },
+  {
+   "t": 16,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "J J",
+   "played": "不出",
+   "n_legal": 2,
+   "p_win_played": 0.2533,
+   "landlord_view_p": 0.7467,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.2533,
+     "adp": -1.142
+    },
+    {
+     "move": "K K",
+     "p_win": 0.1295,
+     "adp": -1.267
+    }
+   ],
+   "adp_played": -1.142
+  },
+  {
+   "t": 17,
+   "pos": "landlord_up",
+   "hand": "3 4 5 6 7 7 A A 2 2 2",
+   "to_beat": null,
+   "played": "3 4 5 6 7",
+   "n_legal": 20,
+   "p_win_played": 0.3962,
+   "landlord_view_p": 0.6038,
+   "top3": [
+    {
+     "move": "3 4 5 6 7",
+     "p_win": 0.3962,
+     "adp": -0.144
+    },
+    {
+     "move": "A A",
+     "p_win": 0.3596,
+     "adp": -0.656
+    },
+    {
+     "move": "A",
+     "p_win": 0.3258,
+     "adp": -0.959
+    }
+   ],
+   "adp_played": -0.144
+  },
+  {
+   "t": 18,
+   "pos": "landlord",
+   "hand": "5 6 6 8 8 9 9 10 J Q Q K A 小王 大王",
+   "to_beat": "3 4 5 6 7",
+   "played": "10 J Q K A",
+   "n_legal": 5,
+   "p_win_played": 0.2348,
+   "landlord_view_p": 0.2348,
+   "top3": [
+    {
+     "move": "10 J Q K A",
+     "p_win": 0.2348,
+     "adp": -0.524
+    },
+    {
+     "move": "9 10 J Q K",
+     "p_win": 0.1063,
+     "adp": -0.689
+    },
+    {
+     "move": "不出",
+     "p_win": 0.0501,
+     "adp": -0.606
+    }
+   ],
+   "adp_played": -0.524,
+   "delta_pp": 0.0,
+   "grade": "ok",
+   "min_hands_after_played": 6,
+   "min_hands_after_best": 6
+  },
+  {
+   "t": 19,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "10 J Q K A",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.344,
+   "landlord_view_p": 0.656,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.344,
+     "adp": -0.675
+    }
+   ],
+   "adp_played": -0.675
+  },
+  {
+   "t": 20,
+   "pos": "landlord_up",
+   "hand": "7 A A 2 2 2",
+   "to_beat": "10 J Q K A",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.4046,
+   "landlord_view_p": 0.5954,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.4046,
+     "adp": -0.198
+    }
+   ],
+   "adp_played": -0.198
+  },
+  {
+   "t": 21,
+   "pos": "landlord",
+   "hand": "5 6 6 8 8 9 9 Q 小王 大王",
+   "to_beat": null,
+   "played": "5",
+   "n_legal": 11,
+   "p_win_played": 0.4012,
+   "landlord_view_p": 0.4012,
+   "top3": [
+    {
+     "move": "5",
+     "p_win": 0.4012,
+     "adp": -0.441
+    },
+    {
+     "move": "6 6",
+     "p_win": 0.2784,
+     "adp": -0.2
+    },
+    {
+     "move": "8 8",
+     "p_win": 0.2683,
+     "adp": -0.26
+    }
+   ],
+   "adp_played": -0.441,
+   "delta_pp": 0.0,
+   "grade": "ok",
+   "min_hands_after_played": 5,
+   "min_hands_after_best": 5
+  },
+  {
+   "t": 22,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "5",
+   "played": "不出",
+   "n_legal": 8,
+   "p_win_played": 0.4202,
+   "landlord_view_p": 0.5798,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.4202,
+     "adp": -0.544
+    },
+    {
+     "move": "10",
+     "p_win": 0.3972,
+     "adp": -0.653
+    },
+    {
+     "move": "7",
+     "p_win": 0.3939,
+     "adp": -0.737
+    }
+   ],
+   "adp_played": -0.544
+  },
+  {
+   "t": 23,
+   "pos": "landlord_up",
+   "hand": "7 A A 2 2 2",
+   "to_beat": "5",
+   "played": "A",
+   "n_legal": 4,
+   "p_win_played": 0.3944,
+   "landlord_view_p": 0.6056,
+   "top3": [
+    {
+     "move": "A",
+     "p_win": 0.3944,
+     "adp": 0.194
+    },
+    {
+     "move": "7",
+     "p_win": 0.3312,
+     "adp": -0.076
+    },
+    {
+     "move": "2",
+     "p_win": 0.3232,
+     "adp": 0.134
+    }
+   ],
+   "adp_played": 0.194
+  },
+  {
+   "t": 24,
+   "pos": "landlord",
+   "hand": "6 6 8 8 9 9 Q 小王 大王",
+   "to_beat": "A",
+   "played": "不出",
+   "n_legal": 4,
+   "p_win_played": 0.1226,
+   "landlord_view_p": 0.1226,
+   "top3": [
+    {
+     "move": "小王",
+     "p_win": 0.3178,
+     "adp": -0.696
+    },
+    {
+     "move": "大王",
+     "p_win": 0.2935,
+     "adp": -0.522
+    },
+    {
+     "move": "不出",
+     "p_win": 0.1226,
+     "adp": -0.597
+    }
+   ],
+   "adp_played": -0.597,
+   "delta_pp": 19.5,
+   "grade": "blunder",
+   "min_hands_after_played": 5,
+   "min_hands_after_best": 5,
+   "verification": {
+    "real_deal_softmax_rollout_win": {
+     "played": 0.067,
+     "best": 0.207,
+     "n": 150,
+     "tau": 0.1
+    },
+    "uniform_resample_rollout_win": {
+     "played": 0.433,
+     "best": 0.447,
+     "n": 300
+    }
+   }
+  },
+  {
+   "t": 25,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "A",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.6026,
+   "landlord_view_p": 0.3974,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.6026,
+     "adp": -0.254
+    }
+   ],
+   "adp_played": -0.254
+  },
+  {
+   "t": 26,
+   "pos": "landlord_up",
+   "hand": "7 A 2 2 2",
+   "to_beat": null,
+   "played": "7 2 2 2",
+   "n_legal": 7,
+   "p_win_played": 0.914,
+   "landlord_view_p": 0.086,
+   "top3": [
+    {
+     "move": "7 2 2 2",
+     "p_win": 0.914,
+     "adp": 0.575
+    },
+    {
+     "move": "A 2 2 2",
+     "p_win": 0.8477,
+     "adp": 0.306
+    },
+    {
+     "move": "2 2 2",
+     "p_win": 0.8427,
+     "adp": 0.051
+    }
+   ],
+   "adp_played": 0.575
+  },
+  {
+   "t": 27,
+   "pos": "landlord",
+   "hand": "6 6 8 8 9 9 Q 小王 大王",
+   "to_beat": "7 2 2 2",
+   "played": "不出",
+   "n_legal": 2,
+   "p_win_played": -0.0005,
+   "landlord_view_p": -0.0005,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": -0.0005,
+     "adp": -1.075
+    },
+    {
+     "move": "小王 大王",
+     "p_win": -0.044,
+     "adp": -5.66
+    }
+   ],
+   "adp_played": -1.075,
+   "delta_pp": 0.0,
+   "grade": "ok",
+   "min_hands_after_played": 5,
+   "min_hands_after_best": 5
+  },
+  {
+   "t": 28,
+   "pos": "landlord_down",
+   "hand": "3 3 4 4 5 5 7 7 8 8 10 J Q K K A",
+   "to_beat": "7 2 2 2",
+   "played": "不出",
+   "n_legal": 1,
+   "p_win_played": 0.9957,
+   "landlord_view_p": 0.0043,
+   "top3": [
+    {
+     "move": "不出",
+     "p_win": 0.9957,
+     "adp": 1.055
+    }
+   ],
+   "adp_played": 1.055
+  },
+  {
+   "t": 29,
+   "pos": "landlord_up",
+   "hand": "A",
+   "to_beat": null,
+   "played": "A",
+   "n_legal": 1,
+   "p_win_played": 1.0024,
+   "landlord_view_p": -0.0024,
+   "top3": [
+    {
+     "move": "A",
+     "p_win": 1.0024,
+     "adp": 1.004
+    }
+   ],
+   "adp_played": 1.004
+  }
+ ]
+}

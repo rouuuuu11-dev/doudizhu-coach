@@ -1,0 +1,12 @@
+斗地主复盘教练 (doudizhu-coach)
+
+This product includes the DouZero rules/feature encoding (ported to TypeScript) and
+pre-trained DouZero WP model weights (exported to ONNX), developed by Kuaishou (kwai/DouZero),
+licensed under the Apache License 2.0. See public/DouZero-LICENSE.txt.
+  Code:    https://github.com/kwai/DouZero
+  Weights: https://huggingface.co/palemoky/douzero-baselines (checkpoints/douzero_WP)
+  Paper:   Zha et al., "DouZero: Mastering DouDizhu with Self-Play Deep Reinforcement Learning", ICML 2021.
+
+onnxruntime-web (MIT, Microsoft) is redistributed in public/ort/.
+Fonts (SIL Open Font License 1.1), subset: Noto Serif SC, Noto Sans CJK SC, Barlow Condensed, Bodoni Moda.
+This project is not affiliated with Kuaishou or the DouZero authors.
